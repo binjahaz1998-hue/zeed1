@@ -35,19 +35,5 @@
 ## ربط البحث مع Indeed
 
 يوفر الموقع بحثاً اختيارياً عن وظائف Indeed من خلال مسار خادمي في `api/indeed.js`؛ يبقى مفتاح RapidAPI على الخادم ولا يصل إلى المتصفح.
-{
-  "mcpServers": {
-    "RapidAPI Hub - indeed": {
-      "command": "npx",
-      "args": [
-        "mcp-remote",
-        "https://mcp.rapidapi.com",
-        "--header",
-        "x-api-host: indeed12.p.rapidapi.com",
-        "--header",
-        "x-api-key: 0baf4cda5bmshf9434ad1c866a4dp1033d1jsn35ad3877afe3"
-      ]
-    }
-  }
-}
+
 لتفعيله في Vercel، أضف متغير البيئة `RAPIDAPI_KEY` إلى مشروع `zeed1` في إعدادات Environment Variables، مع اختيار Production (وPreview إذا رغبت)، ثم أعد النشر. لا تضع المفتاح في `index.html` أو ملفات المستودع. يستخدم البحث واجهة `indeed12.p.rapidapi.com`، وقد يخضع لاستهلاك الحصة أو رسوم اشتراك RapidAPI.
