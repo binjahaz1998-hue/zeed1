@@ -1,39 +1,28 @@
-# وظيفتي
+# منصة وظيفتي
 
-منصة توظيف عربية. تتضمن الواجهة التجريبية الأصلية في `index.html` وواجهة API مستقلة في `backend/`.
+واجهة عربية للباحثين عن عمل وأصحاب العمل، مع وظائف وطلبات تقديم محفوظة على خادم وقاعدة بيانات PostgreSQL.
 
-## تشغيل قاعدة البيانات والـ API محلياً
+## إعداد قاعدة البيانات على Neon
 
-1. ثبّت Node.js 20+ وDocker Compose.
-2. من مجلد `backend` انسخ `.env.example` إلى `.env`، ثم غيّر `JWT_SECRET` إلى سر عشوائي طويل. في بيئة الإنتاج استخدم HTTPS واضبط `COOKIE_SECURE=true`.
-3. شغّل قاعدة البيانات من مجلد المشروع: `docker compose up -d db`.
-4. من مجلد `backend`: `npm install` ثم `npm run db:migrate` ثم (اختياري) `npm run db:seed` ثم `npm run dev`.
-5. افتراضياً تعمل الخدمة على `http://localhost:3000`.
+1. أنشئ قاعدة PostgreSQL على Neon، ثم انسخ رابط الاتصال المخصص للتطبيق (pooled connection string).
+2. في إعدادات مشروع Vercel، أضف متغير بيئة باسم `DATABASE_URL`، والصق رابط الاتصال كقيمة سرية، ثم أعد النشر.
+3. عند أول طلب للـ API، ينشئ الخادم جداول المستخدمين والجلسات والوظائف وطلبات التقديم تلقائياً.
+4. لإنشاء مدير أولي، أضف `BOOTSTRAP_ADMIN_EMAIL` و`BOOTSTRAP_ADMIN_PASSWORD` كمتغيرين سريين في Vercel. سجّل حساباً بهذا البريد وكلمة المرور من نموذج إنشاء الحساب، ثم احذف المتغيرين بعد نجاح الدخول.
+5. في RapidAPI أنشئ مفتاحاً جديداً بعد إبطال المفتاح الذي سبق نشره، ثم أضفه في Vercel باسم `RAPIDAPI_KEY` لتفعيل بحث Indeed.
 
-## إعداد مدير النظام
-
-لا يوجد حساب إداري أو كلمة مرور افتراضية. لإنشاء أول مدير، أضف `BOOTSTRAP_ADMIN_EMAIL` و`BOOTSTRAP_ADMIN_PASSWORD` إلى `backend/.env` ثم نفّذ `npm run db:seed`. استخدم كلمة مرور قوية، واحذف متغير التهيئة بعد إنشاء الحساب.
+رابط `DATABASE_URL` وكلمات المرور مفاتيح سرية: لا تحفظها في GitHub ولا ترسلها في المحادثة.
 
 ## الواجهات
 
-- `GET /api/health`
-- `POST /api/auth/register` بحقول `name,email,password,role` (`jobseeker` أو `employer`)
-- `POST /api/auth/login` و`POST /api/auth/logout` و`GET /api/auth/me`
-- `GET /api/jobs?q=&city=&category=&limit=&offset=` و`GET /api/jobs/:id`
-- `PATCH /api/profile`
-- `POST /api/jobs/:id/applications` و`GET /api/applications`
-- `POST /api/jobs` و`GET /api/employer/jobs` و`DELETE /api/jobs/:id`
-- `GET /api/admin/jobs` و`PATCH /api/admin/jobs/:id/status` و`GET /api/admin/users`
+- `api/auth.js`: تسجيل الحساب والدخول والخروج والجلسات الآمنة عبر cookie.
+- `api/jobs.js`: عرض الوظائف، نشر وظيفة لصاحب العمل، وإدارة الحذف أو حالة النشر.
+- `api/applications.js`: إنشاء طلب تقديم وعرض الطلبات بحسب صلاحية المستخدم.
+- `api/profile.js`: حفظ الملف الشخصي.
+- `api/auth.js?action=users`: قائمة المستخدمين للمدير.
+- `api/indeed.js`: بحث خادمي في Indeed باستخدام مفتاح RapidAPI المخفي.
 
-تعيد الخدمة حالات الوظائف بالعربية لعرض الواجهة، وتستخدم حالات ثابتة باللغة الإنجليزية في قاعدة البيانات. الجلسة cookie بخصائص HttpOnly وSameSite=Strict، مع `argon2id` لكلمات المرور، وصلاحيات على الخادم، وفحوص مدخلات، واستعلامات SQL مجهزة. لا يمكن إنشاء حساب مدير من التسجيل العام.
+الواجهة لا تحفظ كلمات المرور أو الوظائف في `localStorage`. الحسابات والوظائف وطلبات التقديم تُحفظ في قاعدة البيانات. المستخدمون والوظائف التجريبية السابقة في المتصفح لا تنتقل تلقائياً إلى قاعدة البيانات.
 
-## حدود النسخة الحالية
+## تشغيل محلي
 
-المجلد المستلم لا يتضمن المخطط المنطقي أو الأمني المشار إليهما. تم اشتقاق نموذج البيانات ونقاط API من الحقول والسلوك الظاهرة في `index.html` و`README.txt`. الواجهة الأصلية ما زالت تستخدم `localStorage` ولم تُربط بعد بهذه الخدمة؛ يلزم تحويل استدعاءاتها إلى API قبل تشغيل الموقع كمنصة مشتركة.
-
-
-## ربط البحث مع Indeed
-
-يوفر الموقع بحثاً اختيارياً عن وظائف Indeed من خلال مسار خادمي في `api/indeed.js`؛ يبقى مفتاح RapidAPI على الخادم ولا يصل إلى المتصفح.
-
-لتفعيله في Vercel، أضف متغير البيئة `RAPIDAPI_KEY` إلى مشروع `zeed1` في إعدادات Environment Variables، مع اختيار Production (وPreview إذا رغبت)، ثم أعد النشر. لا تضع المفتاح في `index.html` أو ملفات المستودع. يستخدم البحث واجهة `indeed12.p.rapidapi.com`، وقد يخضع لاستهلاك الحصة أو رسوم اشتراك RapidAPI.
+ثبّت Node.js 20 أو أحدث، واضبط `DATABASE_URL` و`RAPIDAPI_KEY` في بيئة التشغيل، ثم نفّذ `npm install` و`npx vercel dev`.
