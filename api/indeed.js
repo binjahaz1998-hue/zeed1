@@ -1,5 +1,5 @@
 const API_HOST = "indeed12.p.rapidapi.com";
-const API_URL = "https://" + API_HOST + "/jobs/search";
+const API_URL = `https://${API_HOST}/jobs/search`;
 
 function findJobs(value, depth = 0) {
   if (Array.isArray(value)) return value;
@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
 
   const params = new URLSearchParams({ query, location, page_id: "1", fromage: "14", radius: "50", locality: "sa" });
   try {
-    const upstream = await fetch(API_URL + "?" + params.toString(), {
+    const upstream = await fetch(`${API_URL}?${params}`, {
       headers: { "X-RapidAPI-Key": apiKey, "X-RapidAPI-Host": API_HOST, Accept: "application/json" },
       signal: AbortSignal.timeout(12000)
     });
