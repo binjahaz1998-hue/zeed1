@@ -15,6 +15,81 @@
 .archived-tag{font-size:11px;padding:5px 9px;border-radius:20px;background:#FFF3DB;color:#8A5A00;font-weight:700}
 .job-actions .job-source-link{flex:1;text-align:center;text-decoration:none;padding:9px;border-radius:9px;font-size:13px;font-weight:700}
 </style>
+<style>
+:root{--navy:#17162F;--navy2:#29264A;--green:#7057E8;--mint:#F0EDFF;--ink:#24233C;--muted:#74758B;--line:#E7E8F0;--bg:#F6F7FB;--white:#fff;--shadow:0 16px 42px rgba(35,31,75,.08)}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:linear-gradient(180deg,#F7F8FC 0%,#F2F4FA 100%);color:var(--ink)}
+::selection{background:#DCD5FF;color:var(--navy)}
+:focus-visible{outline:3px solid #A99AFF;outline-offset:3px}
+.topbar{background:rgba(23,22,47,.96);backdrop-filter:blur(16px);box-shadow:0 8px 26px rgba(23,22,47,.16)}
+.nav{height:76px}
+.brand{letter-spacing:-.4px}
+.brand-mark{background:rgba(155,131,255,.1);box-shadow:inset 0 0 18px rgba(155,131,255,.12)}
+.navlinks a{transition:color .2s ease}
+.btn{border-radius:12px}
+.btn-primary{background:linear-gradient(135deg,#8068F4,#6249D8);box-shadow:0 8px 20px rgba(102,77,222,.22)}
+.btn-outline{border-color:rgba(255,255,255,.3)}
+.btn-light{background:#F1EFFF;color:#4D3BB0}
+.hero{background:radial-gradient(ellipse at 82% 18%,rgba(195,183,255,.35),transparent 36%),linear-gradient(115deg,#F0EDFF 0%,#FCFCFF 57%,#EDF6FF 100%);border-bottom-color:#E4E5F0}
+.hero-inner{gap:clamp(28px,5vw,68px);padding:72px 0 62px}
+.hero h1{letter-spacing:-1.6px;max-width:680px}
+.hero h1 span{color:#7057E8}
+.hero p{color:#66677F;max-width:590px}
+.searchbox{max-width:850px;padding:9px;border-radius:18px;border-color:#E5E3F0;box-shadow:0 18px 48px rgba(45,37,105,.1)}
+.field{border-left-color:#E9E7F1}
+.field input,.field select{font-size:14px}
+.field input::placeholder{color:#9798AA}
+.searchbox>.btn{white-space:nowrap;min-height:48px}
+.hero-points{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:18px;color:#66677F;font-size:13px;font-weight:600}
+.hero-points span{display:inline-flex;align-items:center;gap:7px}
+.hero-points i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#E4F6EE;color:#14845F;font-style:normal;font-size:12px}
+.hero-visual{min-height:330px;border:1px solid rgba(255,255,255,.3);border-radius:32px;background:linear-gradient(145deg,#252347 0%,#4D4388 58%,#6652A9 100%);box-shadow:0 28px 65px rgba(42,35,93,.22);isolation:isolate}
+.hero-visual:before,.hero-visual:after{content:'';position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.hero-visual:before{width:270px;height:270px;top:-105px;right:-60px;background:radial-gradient(circle,rgba(170,154,255,.55),rgba(170,154,255,0) 70%)}
+.hero-visual:after{width:230px;height:230px;bottom:-105px;left:-60px;background:radial-gradient(circle,rgba(80,214,199,.3),rgba(80,214,199,0) 70%)}
+.skyline{height:67%;opacity:.48;gap:8px}
+.tower{background:linear-gradient(180deg,#C5B9FF,#8070D1);box-shadow:0 0 25px rgba(177,160,255,.16)}
+.visual-caption{padding:30px}
+.visual-caption .big-icon{display:inline-grid;place-items:center;width:98px;height:98px;border-radius:30px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:54px;backdrop-filter:blur(8px)}
+.visual-caption h3{margin:17px 0 7px}
+.visual-caption p{color:#E4E1F7}
+.section{padding:56px 0}
+.section-head{margin-bottom:26px}
+.section-head h2{font-size:clamp(24px,3vw,31px);letter-spacing:-.6px}
+.section-head p{line-height:1.8}
+.roles{gap:18px}
+.role-card{border-color:#E8E8F1;border-radius:22px;padding:25px;box-shadow:0 8px 25px rgba(35,31,75,.045)}
+.role-card:hover{border-color:#D7D0FF;box-shadow:0 18px 40px rgba(35,31,75,.1)}
+.role-icon{border-radius:18px}
+.role-card p{color:#707188}
+.filters{gap:9px;margin-bottom:20px}
+.chip{padding:9px 16px;border-color:#E2E3ED;transition:all .2s ease}
+.chip.active,.chip:hover{background:#EEEAFE;color:#5943C8;border-color:#CFC5FF}
+.jobs-grid{gap:18px}
+.job-card{display:flex;flex-direction:column;min-height:264px;padding:22px;border-color:#E7E8F0;border-radius:20px;box-shadow:0 8px 24px rgba(35,31,75,.045)}
+.job-card:hover{border-color:#CFC5FF;box-shadow:0 18px 38px rgba(48,38,116,.1);transform:translateY(-4px)}
+.company-logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#F1EEFF,#E4F6F3);color:#6751D5;font-weight:800}
+.tag{background:#E9F7F1;color:#147B5A}
+.job-card h3{line-height:1.5;margin-top:16px}
+.company{line-height:1.7}
+.job-meta{gap:9px 13px;margin:17px 0;color:#66677F}
+.skills{margin-top:auto;padding-top:10px}
+.job-actions{gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:15px}
+.job-actions .btn,.job-actions button{flex:1 1 130px;min-height:40px;padding:9px 12px;border-radius:10px;font-size:13px}
+.job-actions .job-source-link{display:inline-flex;align-items:center;justify-content:center}
+.job-actions .btn-light{text-decoration:none;text-align:center}
+.empty{border-color:#D8D5E8;border-radius:20px;background:rgba(255,255,255,.78)}
+.steps{background:linear-gradient(120deg,#201E42,#393267);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 45px rgba(30,27,65,.16);padding:30px}
+.step-icon{background:linear-gradient(145deg,#8D78FF,#7057E8);box-shadow:0 8px 20px rgba(9,8,35,.18)}
+.footer{background:#17162F}
+.dashboard{min-height:70vh}
+.stat,.dash-panel{border-color:#E7E8F0;border-radius:18px;box-shadow:0 8px 24px rgba(35,31,75,.045)}
+.form-group input,.form-group select,.form-group textarea{border-color:#E1E2EC;border-radius:12px}
+.toast{border:1px solid rgba(255,255,255,.1)}
+@media(max-width:900px){.hero-inner{padding:54px 0 46px;gap:30px}.hero-visual{min-height:270px}.roles{gap:13px}.role-card{padding:20px}}
+@media(max-width:620px){html{scroll-padding-top:72px}.nav{height:66px}.hero-inner{padding:40px 0 34px;gap:22px}.hero h1{letter-spacing:-.8px}.hero-visual{min-height:210px;border-radius:25px}.visual-caption .big-icon{width:72px;height:72px;border-radius:22px;font-size:40px}.visual-caption h3{font-size:19px}.hero-points{gap:10px 16px;font-size:12px}.searchbox{padding:8px;border-radius:16px}.searchbox>.btn{width:100%}.section{padding:38px 0}.section-head{gap:12px;margin-bottom:20px}.section-head h2{font-size:25px}.role-card{border-radius:18px;padding:21px}.job-card{min-height:0;padding:19px;border-radius:18px}.job-actions .btn,.job-actions button{flex:1 1 100%}.steps{padding:20px 13px;border-radius:18px}.dash-panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="container nav">
@@ -26,7 +101,8 @@
 <main id="mainView">
 <section class="hero" id="home"><div class="container hero-inner"><div>
 <div class="eyebrow">منصة التوظيف السعودية</div><h1>فرصتك الوظيفية <span>تبدأ من هنا</span></h1><p>اكتشف الوظائف المناسبة لمؤهلاتك ومهاراتك، وتواصل مع أصحاب العمل في مختلف مناطق المملكة العربية السعودية.</p>
-<div class="searchbox"><div class="field"><span>⌕</span><input id="searchInput" placeholder="المسمى الوظيفي أو المهارة" aria-label="المسمى الوظيفي أو المهارة"></div><div class="field"><span>⌖</span><select id="cityFilter"><option value="">كل المدن</option><option>الرياض</option><option>جدة</option><option>مكة المكرمة</option><option>الدمام</option><option>المدينة المنورة</option></select></div><button class="btn btn-primary" onclick="renderJobs()">ابحث عن وظيفة ←</button></div>
+<form class="searchbox" onsubmit="searchJobs(event)"><div class="field"><span>⌕</span><input id="searchInput" placeholder="المسمى الوظيفي أو المهارة" aria-label="المسمى الوظيفي أو المهارة"></div><div class="field"><span>⌖</span><input id="cityFilter" list="saudiCities" placeholder="كل المدن" aria-label="المدينة" autocomplete="off"><datalist id="saudiCities"></datalist></div><button class="btn btn-primary" type="submit">ابحث عن وظيفة ←</button></form>
+<div class="hero-points"><span><i>✓</i> فرص متنوعة</span><span><i>✓</i> بحث سهل</span><span><i>✓</i> تقديم مباشر</span></div>
 </div><div class="hero-visual"><div class="skyline"><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i><i class="tower"></i></div><div class="visual-caption"><div class="big-icon">💼</div><h3>مستقبلك المهني يبدأ بخطوة</h3><p>فرص متنوعة في مكان واحد</p></div></div></div></section>
 <section class="section" id="roles"><div class="container"><div class="section-head"><div><h2>ابدأ رحلتك حسب نوع حسابك</h2><p>اختر المسار المناسب لك للوصول إلى خدمات المنصة</p></div></div>
 <div class="roles">
@@ -34,8 +110,8 @@
 <article class="role-card"><div class="role-top"><div class="role-icon">▦</div><span class="tag">للمنشآت والشركات</span></div><h3>صاحب عمل</h3><p>سجّل شركتك، وأضف الوظائف، واستقطب الكفاءات المناسبة بسهولة.</p><button class="btn btn-primary" onclick="startRole('employer')">أضف وظيفة ←</button></article>
 <article class="role-card"><div class="role-top"><div class="role-icon">⚙</div><span class="tag">إدارة المنصة</span></div><h3>مدير النظام</h3><p>إدارة المستخدمين والوظائف ومراجعة الطلبات والتقارير والإحصائيات.</p><button class="btn btn-light" onclick="startRole('admin')">لوحة التحكم ←</button></article>
 </div></div></section>
-<section class="section" id="jobs" style="padding-top:10px"><div class="container"><div class="section-head"><div><h2>أحدث الوظائف</h2><p>وظائف المنصة ونتائج LinkedIn؛ تحقق من التوفر من المصدر.</p></div><div><button class="btn btn-light" onclick="clearFilters()">عرض جميع الوظائف ↶</button></div></div>
-<div class="filters"><button class="chip active" data-kind="all" onclick="setKind('all',this)">الكل</button><button class="chip" data-kind="تقنية المعلومات" onclick="setKind('تقنية المعلومات',this)">تقنية المعلومات</button><button class="chip" data-kind="إدارية" onclick="setKind('إدارية',this)">وظائف إدارية</button><button class="chip" data-kind="مستودعات" onclick="setKind('مستودعات',this)">المستودعات</button></div>
+<section class="section" id="jobs" style="padding-top:10px"><div class="container"><div class="section-head"><div><h2>أحدث الوظائف</h2><p>وظائف المنصة ومصادر التوظيف الخارجية؛ تحقق من التوفر من المصدر.</p></div><div><button class="btn btn-light" onclick="clearFilters()">عرض جميع الوظائف ↶</button></div></div>
+<div class="filters"><button class="chip active" data-kind="all" onclick="setKind('all',this)">الكل</button><button class="chip" data-kind="تقنية المعلومات" onclick="setKind('تقنية المعلومات',this)">تقنية المعلومات</button><button class="chip" data-kind="إدارية" onclick="setKind('إدارية',this)">وظائف إدارية</button><button class="chip" data-kind="إدارة المشاريع" onclick="setKind('إدارة المشاريع',this)">إدارة المشاريع</button><button class="chip" data-kind="هندسية" onclick="setKind('هندسية',this)">وظائف هندسية</button><button class="chip" data-kind="مستودعات" onclick="setKind('مستودعات',this)">المستودعات</button></div>
 <div class="jobs-grid" id="jobsGrid"></div></div></section>
 <section class="section" id="about"><div class="container"><div class="steps"><div class="step"><div class="step-icon">♙</div><b>أنشئ حسابك</b><small>سجل بياناتك الأساسية</small></div><div class="step"><div class="step-icon">▤</div><b>أكمل ملفك</b><small>أضف المؤهل والخبرات</small></div><div class="step"><div class="step-icon">⌕</div><b>ابحث عن وظيفة</b><small>استخدم البحث والفلاتر</small></div><div class="step"><div class="step-icon">➤</div><b>قدّم طلبك</b><small>تابع حالة التقديم</small></div></div></div></section>
 </main>
@@ -64,25 +140,62 @@ const archivedLinkedInJobs=[
 ];
 const linkedInJobs=archivedLinkedInJobs.map(j=>({...j,city:j.location,category:'تقنية المعلومات',salary:'غير مذكور',skills:[],status:'أرشيف',source:'LinkedIn',postedAt:'13 أكتوبر 2025'}));
 const indeedFeaturedJobs=[{title:'Customer Service Staff Supporting Sales',company:'Benetrends Financial',city:'عن بُعد',category:'إدارية',salary:'$50,000 – $60,000 سنويًا',type:'دوام كامل',skills:['خدمة العملاء','دعم المبيعات','HubSpot'],status:'منشورة',source:'Indeed',postedAt:'Just posted',url:'https://www.indeed.com/viewjob?jk=8a8507bee5b34497&vjs=3&spa=1',applyUrl:'https://careers.hireology.com/benetrendsfinancial/2102904/description?ref=indeed.com&source=indeed',summary:'دعم فريق المبيعات والعملاء، تنسيق المستندات والاجتماعات، ومتابعة العملاء خلال رحلة التمويل.'}];
+const saudiCities=`
+آل ريحان (تثليث)|أبها|أبو السداد|أبو عريش|أحد المسارحة|أحد رفيدة|إسكان الكلابية|أضم|الاثنين|الأجفر (بقعاء)
+الأوجام|الباحة|البدائع|البدع|البديع الشمالي|البطالية|البكيرية|التوبي|الثقبة|الجارودية
+الجاضع|الجبيل|الجبيل الصناعية|الجرادية|الجرن|الجش|الجفر|الجموم|الجنفور|الحديثة القديمة
+الحريق|الحسيني|الحلوة|الحليلة|الحناكية|الحوية|الخارش|الخبر|الخرج|الخرمة
+الخضراء|الخضراء (صامطة)|الخفجي|الدرب|الدرعية|الدلم|الدمام|الدوادمي|الرس|الرويضة
+الرياض|الزلفي|السفانية|السليل|السيح|الشقة العليا|الشقيري|الشقيق (الأحساء)|الشملي|الشهارين
+الشواجرة|الطائف|الطرف|الظبية|الظهران|العاقول|العسيلة (أبو عريش)|العضيلية|العقيق|العلا
+العلاية|العماجية|العمران|العوامية|العويقيلة|العيدابي|العيساوية|العيون|الغاط|الغويبة
+القارة|القاعد|القديح|القريات|القطيف|القنفذة|القوز|القويعية|القيصومة|الكلابية
+الكلية الحربية|اللقية|الليث|المباركة|المبرز|المجاردة|المجمعة|المحفر|المخواة|المدينة المنورة
+المذنب|المركز|المزاحمية|المشعلية|المضايا|المظيلف|المنيزلة|المويه|النابية|النبك أبو قصر (طبرجل)
+النعيرية|النماص|الهدا|الهفوف|الهلالية (البكيرية)|الهياثم|الوجه|الوديعة (شرورة)|اليمامة|أم الأوقب
+أم الدوم|أملج|بحر أبو سكينة (خميس البحر)|بحرة|بدر|بريدة|بقيق|بلجرشي|بني حسن|بني معن
+بيش|بيشة|تاروت|تبوك|تثليث|تربة|تنومة|تيماء|ثادق|ثول
+جازان|جدة|جديدة عرعر|جعرانة|جيزان|حائل|حاكمة (أبو عريش)|حالة عمار|حفر الباطن|حقل
+حوطة بني تميم|حوطة سدير|خليص|خميس مشيط|دخنة|دومة الجندل|رابغ|رأس تنورة|رخية|رفحاء
+رماح|رمادة (أحد المسارحة)|رنية|روضة سدير|روضة هباس|رياض الخبراء|سراة عبيدة|سكاكا|سيهات|شرورة
+شعب مكا|شقراء|صامطة|صبيا|صفوى|ضباء|ضمد|طبرجل|طريف|ظهران الجنوب
+عرجاء|عرعر|عرقة|عشيرة|عفيف|عقلة الصقور|عنك|عنيزة|عيون الجواء|غران
+فرعة طريب|قبة|قرية العليا|قلوة|ليلى|محايل عسير|محطة التحلية (الجبيل)|محلية|مدينة الملك خالد العسكرية|مرات
+مزارع الطفيح|مستورة|مسلية|مكة|مكة المكرمة|ملكان|مليجة|مهد الذهب|ميسان|نجران
+نمرة (العرضيات)|وادي الدواسر|ينبع|ينبع الصناعية
+`.trim().split(/[|\r\n]+/).map(city=>city.trim()).sort((a,b)=>a.localeCompare(b,'ar'));
+const saudiFeaturedJobs=[
+{id:'parsons-qa-qc-engineer',title:'QA/QC Engineer',company:'Parsons Corporation',city:'الرياض',category:'هندسية',salary:'غير معلن',type:'غير محدد',skills:['ضمان الجودة','التفتيش','المشاريع الإنشائية'],status:'منشورة',source:'careers.sa',postedAt:'أول رصد: 1 ديسمبر 2026',url:'https://www.careers.sa/en/jobs/qa-qc-engineer-saudi-national-parsons-corporation-7adf75ba',applyUrl:'https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/SA---Riyadh/QA-QC-Engineer--Saudi-National-_R188609',summary:'مراجعة مواد المقاولين، ومتابعة التفتيش والاختبارات وضمان مطابقة أعمال الإنشاء للمواصفات. موجهة للسعوديين.'},
+{id:'parsons-assistant-project-manager',title:'Assistant Project Manager',company:'Parsons Corporation',city:'الرياض',category:'إدارة المشاريع',salary:'غير معلن',type:'غير محدد',skills:['إدارة المشاريع','البنية التحتية','التنسيق'],status:'منشورة',source:'careers.sa',postedAt:'أول رصد: 1 ديسمبر 2026',url:'https://www.careers.sa/en/jobs/assistant-project-manager-saudi-national-parsons-corporation-5a679375',applyUrl:'https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/SA---Riyadh/Assistant-Project-Manager--Saudi-National-_R188610',summary:'دعم تخطيط وتنسيق ومتابعة مشاريع البنية التحتية، والعمل مع العملاء والاستشاريين والمقاولين. موجهة للسعوديين.'},
+{id:'parsons-data-management-analytics-expert',title:'Data Management / Analytics Expert',company:'Parsons Corporation',city:'الرياض',category:'تقنية المعلومات',salary:'غير معلن',type:'غير محدد',skills:['إدارة البيانات','تحليل البيانات','Power BI'],status:'منشورة',source:'careers.sa',postedAt:'أول رصد: 1 ديسمبر 2026',url:'https://www.careers.sa/en/jobs/data-management-analytics-expert-parsons-corporation-48971f4e',applyUrl:'https://parsons.wd5.myworkdayjobs.com/en-US/Search/job/SA---Riyadh/Data-Management---Analytics-Expert_R188954',summary:'تطوير إدارة البيانات والتحليلات ولوحات Power BI ومؤشرات الأداء لبرنامج دعم إدارة حركة المرور في الرياض.'}
+];
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 let jobs=read('waz_jobs',seedJobs),users=read('waz_users',[]),applications=read('waz_apps',[]),current=read('waz_current',null),activeKind='all';
+const cityOptions=document.getElementById('saudiCities');
+saudiCities.forEach(city=>{const option=document.createElement('option');option.value=city;cityOptions.appendChild(option)});
 const save=()=>{localStorage.setItem('waz_jobs',JSON.stringify(jobs));localStorage.setItem('waz_users',JSON.stringify(users));localStorage.setItem('waz_apps',JSON.stringify(applications));localStorage.setItem('waz_current',JSON.stringify(current))};
 function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
 function renderJobs(){
-let q=(document.getElementById('searchInput').value||'').trim().toLowerCase(),city=document.getElementById('cityFilter').value;
-let list=[...jobs,...linkedInJobs,...indeedFeaturedJobs].filter(j=>(j.status==='منشورة'||j.source==='LinkedIn'||j.source==='Indeed')&&(activeKind==='all'||j.category===activeKind)&&(!city||j.city===city)&&(!q||[j.title,j.company,j.city,j.category,...(j.skills||[])].join(' ').toLowerCase().includes(q)));
+let q=(document.getElementById('searchInput').value||'').trim().toLowerCase(),city=(document.getElementById('cityFilter').value||'').trim();
+let list=[...jobs,...linkedInJobs,...indeedFeaturedJobs,...saudiFeaturedJobs].filter(j=>(j.status==='منشورة'||j.source==='LinkedIn'||j.source==='Indeed'||j.source==='careers.sa')&&(activeKind==='all'||j.category===activeKind)&&(!city||j.city===city)&&(!q||[j.title,j.company,j.city,j.category,...(j.skills||[])].join(' ').toLowerCase().includes(q)));
 let grid=document.getElementById('jobsGrid');
 grid.innerHTML=list.length?list.map(j=>{
-let external=Boolean(j.source),badge=j.source==='LinkedIn'?'<span class="tag">جديد في الموقع</span>':j.source==='Indeed'?'<span class="tag">Indeed · جديد</span>':'<span class="tag">جديد</span>';
-let posted=j.source==='LinkedIn'?`<div class="company">LinkedIn · تاريخ النشر: ${esc(j.postedAt)}</div>`:j.source==='Indeed'&&j.postedAt?`<div class="company">Indeed · ${esc(j.postedAt)}</div>`:'';
+let external=Boolean(j.source),badge=j.source==='LinkedIn'?'<span class="tag">جديد في الموقع</span>':j.source==='Indeed'?'<span class="tag">Indeed · جديد</span>':j.source==='careers.sa'?'<span class="tag">فرصة سعودية</span>':'<span class="tag">جديد</span>';
+let posted=j.source==='LinkedIn'?`<div class="company">LinkedIn · تاريخ النشر: ${esc(j.postedAt)}</div>`:j.source&&j.postedAt?`<div class="company">${esc(j.source)} · ${esc(j.postedAt)}</div>`:'';
 let actions=external?`<div class="job-actions"><a class="btn btn-primary job-source-link" href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">عرض المصدر على ${esc(j.source)} ↗</a>${j.applyUrl?` <a class="btn btn-light" href="${esc(j.applyUrl)}" target="_blank" rel="noopener noreferrer">التقديم لدى الشركة ↗</a>`:''}</div>`:`<div class="skills">${(j.skills||[]).map(s=>`<span class="skill">${esc(s)}</span>`).join('')}</div><div class="job-actions"><button class="btn-light" onclick="jobDetails(${j.id})">التفاصيل</button><button class="btn-primary" onclick="applyJob(${j.id})">تقديم الطلب</button></div>`;
 return `<article class="job-card"><div class="job-head"><div class="company-logo">${esc(j.company.charAt(0))}</div>${badge}</div><h3 dir="auto">${esc(j.title)}</h3><div class="company" dir="auto">${esc(j.company)}</div>${j.summary?`<p>${esc(j.summary)}</p>`:''}${posted}<div class="job-meta"><span dir="auto">⌖ ${esc(j.city)}</span><span dir="auto">◷ ${esc(j.type||'دوام كامل')}</span><span dir="auto">◈ ${esc(j.salary||'يحدد بعد المقابلة')}</span></div>${actions}</article>`;
 }).join(''):'<div class="empty">لا توجد وظائف مطابقة لبحثك. جرّب تغيير كلمات البحث أو المدينة.</div>';
 }
+function searchJobs(event){
+if(event)event.preventDefault();
+renderJobs();
+const firstResult=document.querySelector('#jobsGrid .job-card, #jobsGrid .empty');
+(firstResult||document.getElementById('jobs')).scrollIntoView({behavior:'smooth',block:firstResult?'center':'start'});
+}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function setKind(k,b){activeKind=k;document.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderJobs()}
 function clearFilters(){document.getElementById('searchInput').value='';document.getElementById('cityFilter').value='';activeKind='all';document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('active',x.dataset.kind==='all'));renderJobs()}
-document.getElementById('searchInput').addEventListener('input',renderJobs);document.getElementById('cityFilter').addEventListener('change',renderJobs);
+document.getElementById('searchInput').addEventListener('input',renderJobs);document.getElementById('cityFilter').addEventListener('input',renderJobs);
 function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBackdrop').classList.add('show')}
 function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}function backdropClose(e){if(e.target.id==='modalBackdrop')closeModal()}
 function openLogin(role=''){openModal('تسجيل الدخول',`<form onsubmit="login(event,'${role}')"><div class="form-grid"><div class="form-group full"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" required placeholder="name@example.com"></div><div class="form-group full"><label>كلمة المرور</label><input id="loginPass" type="password" required placeholder="أدخل كلمة المرور"></div></div><div class="modal-actions"><button class="btn btn-primary" type="submit">دخول</button><button class="btn btn-light" type="button" onclick="openRegister('${role}')">إنشاء حساب جديد</button></div><p style="font-size:12px;color:#718492;margin-top:13px">للتجربة الإدارية: admin@wazifati.sa — كلمة المرور: admin123</p></form>`)}
