@@ -1,0 +1,24 @@
+{
+  "scraper": {
+    "maxRows": 15,
+    "query": "Developer",
+    "location": "San Francisco",
+    "jobType": "fulltime",
+    "radius": "50",
+    "sort": "relevance",
+    "fromDays": "7",
+    "country": "us",
+    "excludedJobIds": [
+      "PjUC9oZVlnm8rP7DAAAAAA==",
+      "r0ZWpiwjm9R5lFxRAAAAAA==",
+      "aUxpjZGwAgf0g9DZAAAAAA==",
+      "AYoUWyD6J5HWDapGAAAAAA==",
+      "_EB5pZKZItD56RZ3AAAAAA==",
+      "yy_LXTBSRPb2qgdyAAAAAA==",
+      "AuGINiNHcvTl8zCTAAAAAA==",
+      "LoeNeV6zhlta7x7EAAAAAA==",
+      "swy2i9S8NQqQTR4hAAAAAA==",
+      "GLA8czDfU_KzjnxbAAAAAA=="
+    ]
+  }
+}
